@@ -9,7 +9,7 @@ date: "2026-10-23"
 Plan van aanpak maken. En het complete artikel even lezen
 
 ### Motivatie
-De plan van aanpak moet vandaag worden gedaan 
+Het plan van aanpak moet vandaag worden gedaan 
 
 ### Uitgevoerde werkzaamheden'
 Als eerst waren wij er achter gekomen dat het PvA niet vandaag af hoeft maar pas woensdag.(https://pmc.ncbi.nlm.nih.gov/articles/PMC11370348/)
@@ -19,68 +19,254 @@ Ik heb een begin gemaakt met het artikel lezen maar ik merkte dat ik niet heel v
 Er zijn nog geen concrete resultaten
 
 ### Conclusie
-Ook geen conclutsie.
+Mijn doel (het plan van aanpak maken en het hele artikel lezen) is vandaag niet gehaald: ik ben alleen begonnen met het artikel lezen en er is nog geen plan van aanpak. Omdat het PvA pas woensdag af hoeft, is dit niet erg, maar ik moet er dit weekend wel aan werken.
 
 ### Volgende stap
 Dit weekend het PvA afmaken en de rest van het artikel maken 
 ---
 ## 24/10/2026
 ### Doel van de dag
-De plan van aanpak afmaken
+Het plan van aanpak afmaken
+
 ### Motivatie
 Ik had gezegd dat ik het dit weekend af zou maken, en morgen moet ik leren voor een tentamen
+
 ### Uitgevoerde werkzaamheden
-Ik heb een plan van aanpak gemaakt: 
+Ik heb een plan van aanpak gemaakt (Transcriptomics/PvA: plan_van_aanpak_t(1).rmd)
 
 ### Resultaten
+Het plan van aanpak is tot nu toe het enige resultaat.
 
 ### Conclusie
+Mijn doel is grotendeels gehaald: er ligt een (bijna) compleet plan van aanpak. Het is nog niet gecontroleerd, dus Alexander en Oscar krijgen het morgen te zien en kunnen dan feedback geven.
 
 ### Volgende stap
-
+Feedback van Alexander en Oscar verwerken en daarna de tools gaan runnen, zodat we volgende week klaar zijn.
 ---
 
-## /10/2026
+## 26/10/2026
 ### Doel van de dag
+Het plan van aanpak bespreken met de rest van het groepje en verbeteren wat zij denken dat niet klopt
 
 ### Motivatie
+Ik zit in de les dus dan kan ik beter wel iets doen
 
 ### Uitgevoerde werkzaamheden
+Ik heb een lijstje gekregen met dingen die ik moest verbeteren: dit was voornamelijk dat ik meer uitleg bij termen moest geven. Dus hier ben ik mee begonnen in de les.
+
+(Deze dag is er in het groepje ook code gerund voor de read mapping met STAR, eerst op de subset en daarna op de volledige dataset. Die code heb ik zelf niet gerund, zie hiervoor het logboek van Alexander (26/10/2026) en het logboek van Oscar.)
 
 ### Resultaten
+Een verbeterd PvA
 
 ### Conclusie
+Mijn doel (het PvA bespreken en verbeteren) is gehaald: ik heb feedback gekregen en ben begonnen met het verwerken daarvan, vooral het extra uitleggen van termen. Het PvA is daardoor beter, maar nog niet definitief.
 
 ### Volgende stap
-
+Het verbeterde PvA opnieuw met het groepje bespreken
 ---
 
-## /10/2026
+## 28/10/2026
 ### Doel van de dag
+Het plan van aanpak inleveren
 
 ### Motivatie
+Het moet vandaag worden ingeleverd
 
 ### Uitgevoerde werkzaamheden
+Het blijkt dat mijn plan van aanpak nog niet goed is dus sturen ze een nieuw lijstje.
+
+Uiteidelijk hebben zij zelf het plan van aanpak aangepast, het leek meer op een verslag van het artikel dan een plan van aanpak
 
 ### Resultaten
+Een plan van aanpak
 
 ### Conclusie
+Mijn doel (het PvA inleveren) is gehaald, maar niet door mijn eigen versie: Alexander en Oscar hebben het PvA zelf aangepast omdat het meer op een verslag van het artikel leek dan op een plan. Ik moet dus nog oefenen met het maken van een plan van aanpak.
 
 ### Volgende stap
-
+De tools gaan runnen
 ---
 
-## /10/2026
+## 2/11/2026
 ### Doel van de dag
+De vervolg tools uitzoeken
 
 ### Motivatie
+We hebben alleen deze week nog
+
+### Uitgevoerde werkzaamheden
+We hebben STAR gebruikt en geen SALMON waardoor de originele tools niet werken. Dus we moeten nu eerst onderzoeken hoe we verder gaan. We hebben de rest van de tools geskipt omdat dit niet meer uitmaakt. We zijn nu bezit met hoe we edgeR runnen.
+
+Kijk in de logboeken van Alexander en Oscar voor de code voor de edgeR-analyse (filteren, normaliseren, model fitten en testen).
+
+### Resultaten
+De resultaten van de edgeR-run staan in het logboek van Alexander (2/11/2026).
+
+### Conclusie
+Mijn doel (de vervolgtools uitzoeken) is gehaald: omdat de originele tools niet werken met STAR, is gekozen voor edgeR als manier om verder te gaan. Voor de uitvoering en de uitkomst van de edgeR-run verwijs ik naar het logboek van Alexander.
+
+
+### Volgende stap
+De resultaten visualiseren met een volcanoplot (stap 6 van het plan van aanpak), zodat we conclusies kunnen trekken.
+
+
+---
+
+## 3/11/2026
+### Doel van de dag
+stap 6 van het plan van aanpak starten
+### Motivatie
+We hebben alleen deze week nog
 
 ### Uitgevoerde werkzaamheden
 
+```{r}
+# door in toptags n=Inf aan te geven geeft de functie alle genen terug ipv de top 10, wat default is.
+
+toptags_qlf <- as.data.frame(topTags(qlf, n=Inf))
+
+EnhancedVolcano(toptags_qlf, x =  "logFC", y = "FDR",
+                         lab=rownames(toptags_qlf),
+                         title = paste("Gene expression of RS2 mice compared to HC7 mice"),
+                         subtitle = bquote(italic('FDR <= 0.05 and absolute FC >= 2')),
+                         # Change text and icon sizes
+                         labSize = 3, pointSize = 1.5, axisLabSize=10, titleLabSize=12,
+                         subtitleLabSize=8, captionLabSize=10,
+                         # Disable legend
+                         legendPosition = "none",
+                         # Set cutoffs
+                         pCutoff = 0.05, FCcutoff = 1)
+```
+
+Om de resultaten van de quasi-likelihood F-test (`qlf`) te bekijken, halen we met `topTags()` alle genen op. Standaard geeft deze functie alleen de top 10 terug, maar met `n = Inf` krijgen we ze allemaal. Het resultaat zetten we om in een dataframe met o.a. de kolommen `logFC`, `logCPM`, `F`, `PValue` en `FDR`. De rijnamen zijn de gen-ID's.
+
+Daarna maken we een volcanoplot met `EnhancedVolcano()`. Elk punt in de plot is een gen. Op de x-as staat de log2 fold change (`logFC`) en op de y-as de gecorrigeerde p-waarde (`FDR`), die automatisch wordt omgezet naar -log10, zodat de meest significante genen bovenaan staan. We gebruiken twee grenswaarden: `pCutoff = 0.05` voor de FDR en `FCcutoff = 1` voor de log2 fold change. Omdat log2(2) = 1, komt dit overeen met een verschil van minstens 2x tussen RS2- en HC7-muizen.
+
+-
+
+Op basis van de volcanoplot filteren we de dataframe op de genen die aan de grenswaarden voldoen. Dit doen we in twee stappen: eerst selecteren we de genen met `logFC > 1`, daarna houden we daarvan alleen de genen met `FDR < 0.05` over. Let op: `logFC > 1` selecteert alleen genen die *hoger* tot expressie komen. Genen die sterk *lager* tot expressie komen (`logFC < -1`) worden hier niet meegenomen, terwijl de volcanoplot ze wel als significant markeert.
+
+Verder tellen we het totale aantal significante genen (`FDR <= 0.05`, ongeacht de fold change) door de `TRUE`-waarden van de logische test op te tellen met `sum()`. Alle significant veranderde genen, zowel omhoog als omlaag gereguleerd, bewaren we in de dataframe `significant_degs`.
+
+```{r}
+# deze lijnen gebruik ik om te filteren op logFC > 1 en FDR < 0.05
+top_degs <- toptags_qlf[toptags_qlf$logFC > 1,]
+
+top_degs <- top_degs[top_degs$FDR < 0.05,]
+
+top_degs 
+
+# het aantal significante genen is gelijk aan het volgende
+sum(toptags_qlf$FDR <= 0.05)
+
+# het aantal significant veranderde genen is in de volgende lijn gehaald
+significant_degs <- toptags_qlf[toptags_qlf$FDR < 0.05,]
+```
+
+Uit de volcanoplot blijkt dat er `r nrow(top_degs)` DEG's (differentially expressed genes) zijn in onze data met `logFC > 1` en `FDR < 0.05`. In totaal zijn er `r nrow(significant_degs)` genen significant veranderd (`FDR < 0.05`).
+
+
+Om de genen beter te kunnen onderzoeken, maken we een interactieve MD-plot met `glMDPlot()` uit het pakket Glimma. Deze plot zet de log2 fold change uit tegen de gemiddelde expressie (`logCPM`). Door op een gen te klikken, zien we de expressie per individu per groep. Zo kunnen we controleren of een verschil door alle muizen wordt gedragen of door één uitschieter wordt veroorzaakt.
+
+Deze chunk heeft `eval=FALSE`, dus de code wordt niet uitgevoerd bij het knitten. Het pakket hoeft maar één keer geïnstalleerd te worden en de interactieve HTML-plot past niet altijd in een statisch rapport.
+
+```{r eval=FALSE}
+BiocManager::install("Glimma")
+library(Glimma)
+
+# hierdoor krijgen we een beter inzicht van de genen. wij kunnen hiermee zien wat de expressie per individu per groep is. 
+glMDPlot(qlf, counts = y$counts, anno = data.frame(GeneID = rownames(y)), groups = y$samples$group)
+
+
+```
+
 ### Resultaten
+Een volcanoplot van RS2- tegenover HC7-muizen (zie Uitgevoerde werkzaamheden) en de gefilterde tabellen met DEG's. Volgens het logboek van Alexander zijn er 2833 genen significant veranderd (FDR <= 0.05), hebben 60 genen een log2 fold change groter dan 1 (minstens 2x verandering) en hebben 7 genen een log2 fold change groter dan 2 (minstens 4x verandering). Daarnaast is er een interactieve MD-plot (Glimma) gemaakt om de expressie per individu te bekijken.
 
 ### Conclusie
+Mijn doel (stap 6 van het plan van aanpak starten) is gehaald: de resultaten van de edgeR-analyse zijn gevisualiseerd en de DEG's zijn bepaald. Er zijn veel significante genen, wat erop wijst dat er een verschil in expressie is tussen de RS2- en HC7-groep. De meeste van deze genen veranderen echter maar weinig (lage log2 fold change); slechts een klein deel verandert sterk. Let op: de filter `logFC > 1` telt alleen genen die hoger tot expressie komen, dus de lager tot expressie komende genen zitten niet in `top_degs`. Alleen met deze plot is nog niet duidelijk wat de genen doen.
+
 
 ### Volgende stap
+Een GO enrichment analyse uitvoeren (clusterProfiler) om te kijken in welke pathways de DEG's zitten.
 
 ---
+
+## 5/11/2026
+### Doel van de dag
+GO enrichment uivoeren
+### Motivatie
+We hebben alleen deze week nog
+
+### Uitgevoerde werkzaamheden
+Uiteindelijk hebben we niet aan het project kunnen werken omdat het een uitleg les was.
+
+### Resultaten
+Geen nieuwe resultaten deze les
+
+### Conclusie
+Mijn doel (de GO enrichment uitvoeren) is niet gehaald, omdat het een uitlegles was en we niet aan het project konden werken. De GO enrichment is daardoor nog niet gedaan, dus volgende les hebben we meer te doen.
+
+### Volgende stap
+GO enrichment uitvoeren en daar conclusies uit trekken
+---
+
+## 6/11/2026
+### Doel van de dag
+GO enrichment uitvoeren en de conclusies trekken
+### Motivatie
+We hebben alleen deze week nog
+
+eerst hebben we uitgezocht hoe de GO enrichment analyse met clusterProfiler moet. hier hebben we het commando "enrichGO" uit gevonden in de documentatie van clusterProfiler (te vinden op https://bioconductor.org/packages/release/bioc/html/clusterProfiler.html). een van de benodigdheden voor enrichGO is een vector met entrez-id genen. onze genen staan nog niet in entrez-format. om dit om te zetten heeft clusterProfiler het commando "bitr". deze zet genen om van een format naar de andere. dit runnen wij op de volgende manier:
+
+```{r}
+# BiocManager::install("org.Mm.eg.db")
+library(org.Mm.eg.db)
+library(clusterProfiler)
+
+# hier verander ik de gene symbols naar de entrez ids van onze degs. alle degs met adj.p < 0.05 zitten in significant_degs. dit gaf de waarschuwing dat 0.07% van de input genes niet gemapt zijn. 
+entrez_genes <- bitr(rownames(significant_degs), OrgDb = org.Mm.eg.db, fromType = "SYMBOL", toType = "ENTREZID")
+
+# ik zet de universe klaar door al onze geteste genen mee te geven
+universe <- bitr(rownames(toptags_qlf), OrgDb = org.Mm.eg.db, fromType = "SYMBOL", toType = "ENTREZID")
+
+# nu willen wij de daadwerkelijke enrichment analyse gaan doen dmv enrichGO:
+ego <- enrichGO(
+  gene = entrez_genes$ENTREZID,
+  OrgDb = org.Mm.eg.db,
+  keyType = "ENTREZID",
+  ont = "BP",           # dit zorgt ervoor dat wij de biological processes terug krijgen van onze analyse
+  universe = universe$ENTREZID
+)
+
+# hier plot ik de resultaten van de analyse.
+barplot(ego, title = "enrichment analysis on biological function")
+```
+
+
+```{r}
+
+# nu willen wij de daadwerkelijke enrichment analyse gaan doen dmv enrichGO:
+ego2 <- enrichGO(
+  gene = entrez_genes$ENTREZID,
+  OrgDb = org.Mm.eg.db,
+  keyType = "ENTREZID",
+  ont = "MF",           # dit zorgt ervoor dat wij de biological processes terug krijgen van onze analyse
+  universe = universe$ENTREZID
+)
+
+# hier plot ik de resultaten van de analyse.
+barplot(ego2, title = "enrichment analysis on cellular components")
+```
+
+
+### resultaten 
+
+een succesvolle GO enrichment met daarbij een plot van de aantal degs per pathway en de p-waarde per pathway, die bij elke kleiner is dan 0.05. daarnaast hebben we nog een enrichment analyse die de verschillende celonderdelen laat zien en hoeveel DEG's daarbij gevonden zijn.
+
+### conclusie en vervolgstappen
+
+Mijn doel (de GO enrichment uitvoeren en er conclusies uit trekken) is gehaald. Er is een significant verschil in genexpressie tussen de rs2-groep en de hc7-groep. Dit verschil zit in de pathways die in de plot te zien zijn. De DEG’s zitten grotendeels in pathways die betrokken zijn bij de aanmaak van cholesterol: de cholesterol biosynthetic pathway via desmosterol/lathosterol, de zymosterol metabolic/biosynthetic pathway, het farnesyl diphosphate biosynthetic process, de mevalonate pathway en de isoprenoid biosynthetic pathway. Het farnesyl diphosphate biosynthetic process en de isoprenoid biosynthetic pathway spelen daarnaast een rol bij de aanmaak van ubiquinones, die onderdeel zijn van de mitochondriën en dus bijdragen aan de energieproductie. In het originele experiment zijn ook DEG’s gevonden in de cholesterolsynthese, dus onze uitkomst komt hiermee overeen.
+
+Bij de moleculaire functie hebben wij geen significante DEG’s gevonden, terwijl de auteurs van het originele experiment die bij de rs2-groep wel vonden. Op dit punt wijkt onze analyse dus af van het originele experiment.
